@@ -21,16 +21,21 @@ body {
   text-align: justify;
 }
 
+
 /* -------- Themes and Theme Toggle -------- */
 
 :root {
   --bg-color: #121212;
   --fg-color: #e5e7eb;
+  /* Brightens dark icons (like X and GitHub) so they stay readable on #121212 */
+  --logo-filter: brightness(0) invert(1);
 }
 
 html.light {
   --bg-color: #ffffff;
   --fg-color: #0f0f1a;
+  /* Keeps brand colors natural on a light background */
+  --logo-filter: none;
 }
 
 .theme-toggle {
@@ -128,4 +133,44 @@ footer small {
   
   margin-block-start: 0.5rem;
   margin-block-end: 0.5rem;
+}
+
+footer small a {
+  color: var(--fg-color);
+  transition: color 0.3s ease, opacity 0.2s ease;
+}
+
+
+/* ------------------ Social links ------------------ */
+.links {
+  margin-block: 2rem;
+}
+
+.links .theme-toggle,
+.links > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+  background-color: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-link img {
+  display: block;
+  filter: var(--logo-filter);
+  transition: filter 0.3s ease;
+}
+
+.social-link:hover {
+  transform: translateY(-3px);
+  opacity: 0.85;
 }
